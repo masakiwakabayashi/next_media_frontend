@@ -1,6 +1,7 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import PostList from "@/features/posts/components/PostList";
 import SearchForm from "@/features/posts/components/SearchForm";
+import MemoAdminLink from "@/features/memos/components/MemoAdminLink";
 import { makeQueryClient } from "@/lib/react-query";
 import { postsQueryKey } from "@/features/posts/api/postsQuery";
 import { getPostsPage } from "@/external/repositories/postRepository.server";
@@ -22,6 +23,7 @@ export default async function Home({
 
   return (
     <div className="mx-auto min-h-screen max-w-2xl px-4 font-sans">
+      <MemoAdminLink />
       <SearchForm defaultValue={q} />
       <HydrationBoundary state={dehydrate(queryClient)}>
         <PostList query={q} />
