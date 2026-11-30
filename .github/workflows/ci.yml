@@ -1,10 +1,13 @@
 name: CI
+# web と DB の CI。mobile だけの変更では動かさない（mobile は mobile.yml）
 on:
   push:
     # ci/supabase-db-test は DB テストの CI 検証用（検証後に削除する）
     branches: [ main, master, ci/supabase-db-test ]
+    paths-ignore: [ 'mobile/**', '.github/workflows/mobile.yml' ]
   pull_request:
     branches: [ main, master ]
+    paths-ignore: [ 'mobile/**', '.github/workflows/mobile.yml' ]
 jobs:
   lint-and-build:
     runs-on: ubuntu-latest
