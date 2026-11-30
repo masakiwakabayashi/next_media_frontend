@@ -26,11 +26,12 @@ describe('AdminQuickLinks', () => {
       'href',
       '/admin/users'
     )
+    expect(screen.getByRole('link', { name: 'メモ' })).toHaveAttribute('href', '/admin/memos')
   })
 
-  it('リンクは5つ表示される', () => {
+  it('リンクは6つ表示される', () => {
     render(<AdminQuickLinks />)
 
-    expect(screen.getAllByRole('link')).toHaveLength(5)
+    expect(screen.getAllByRole('link')).toHaveLength(6)
   })
 })

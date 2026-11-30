@@ -18,6 +18,10 @@ vi.mock('@/features/posts/components/SearchForm', () => ({
   ),
 }))
 
+vi.mock('@/features/memos/components/MemoAdminLink', () => ({
+  default: () => <div data-testid="memo-admin-link" />,
+}))
+
 function renderWithClient(ui: ReactNode) {
   return render(
     <QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>
@@ -35,6 +39,17 @@ describe('Home', () => {
     expect(
       JSON.parse(screen.getByTestId('post-list').textContent ?? '{}')
     ).toEqual({ query: 'キーワード' })
+  })
+
+  it('メモページへのリンクを検索バーの上に置く', async () => {
+    const jsx = await Home({ searchParams: Promise.resolve({}) })
+    renderWithClient(jsx)
+
+    const link = screen.getByTestId('memo-admin-link')
+    const searchForm = screen.getByTestId('search-form')
+    expect(
+      link.compareDocumentPosition(searchForm) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
   })
 
   it('1ページ目をサーバーでプリフェッチする', async () => {
