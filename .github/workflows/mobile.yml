@@ -30,5 +30,7 @@ jobs:
     - name: Install dependencies
       # mobile と、mobile が使う shared の依存だけをインストールする
       run: pnpm install --frozen-lockfile --filter mobile...
+    - name: Lint (mobile)
+      run: pnpm --filter mobile lint
     - name: Typecheck (mobile)
       run: pnpm --filter mobile typecheck
