@@ -3,7 +3,7 @@
 // Node 環境で実行する（DOM は使わない）
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { randomUUID } from 'node:crypto'
-import { adminClient, anonClient, createAuthedClient, TEST_USERS } from './helpers'
+import { adminClient, anonClient, createAuthedClient, TEST_USERS } from '../helpers'
 
 // supabase/migrations/004_create_post_images_storage.sql の post-images バケットに対するポリシーを検証する
 // - private バケットのため公開URLでは取得できない

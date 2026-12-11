@@ -27,4 +27,22 @@ module.exports = defineConfig([
       ],
     },
   },
+  // supabase/tests は secret key を扱うため、テスト以外から読み込まない。
+  {
+    files: ['**/*.{ts,tsx,js}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/supabase/tests/**'],
+              message: 'テスト用のコードは、テスト以外から読み込めません。',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);

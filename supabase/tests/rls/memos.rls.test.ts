@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
-import { adminClient, anonClient, createAuthedClient, TEST_USERS } from './helpers'
+import { adminClient, anonClient, createAuthedClient, TEST_USERS } from '../helpers'
 
 // supabase/migrations/008_create_memos.sql の memos テーブルに対するポリシーを検証する
 // - select / insert / update / delete: 管理者が、自分の書いたメモだけ

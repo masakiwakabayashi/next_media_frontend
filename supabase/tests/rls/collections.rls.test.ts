@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { randomUUID } from 'node:crypto'
-import { adminClient, anonClient, createAuthedClient, TEST_USERS } from './helpers'
+import { adminClient, anonClient, createAuthedClient, TEST_USERS } from '../helpers'
 
 // supabase/migrations/006_create_collections.sql の collections テーブルに対するポリシーを検証する
 // - select: 公開済みは全認証ユーザー、下書きは管理者のみ（未ログインユーザーは閲覧不可）

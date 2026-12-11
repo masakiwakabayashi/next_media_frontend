@@ -5,7 +5,7 @@
     "preinstall": "npx only-allow pnpm",
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
-    "lint": "pnpm --filter web lint",
+    "lint": "pnpm --filter web --filter shared lint",
     "typecheck": "pnpm --filter shared typecheck",
     "test": "pnpm test:unit && pnpm test:rls",
     "test:unit": "pnpm --filter web test",
