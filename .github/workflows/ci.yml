@@ -68,6 +68,6 @@ jobs:
       run: pnpm check:rls-tests
     - name: Database test (pgTAP)
       run: supabase test db
-    - name: RLS test
-      # ルートの vitest.config.ts（supabase/tests 専用）で実行する
-      run: pnpm test:rls
+    - name: RLS and repositories test
+      # ルートの vitest.config.ts（DB に接続するテスト用）で実行する
+      run: pnpm test:rls-and-repositories
