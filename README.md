@@ -36,8 +36,8 @@ pnpm test
 # Web のユニットテスト
 pnpm test:unit
 
-# RLS テスト（supabase/tests。ローカル Supabase の起動が必要）
-pnpm test:rls
+# RLS テストと repositories のテスト（supabase/tests、shared、web/external/repositories。ローカル Supabase の起動が必要）
+pnpm test:rls-and-repositories
 ```
 
 ```

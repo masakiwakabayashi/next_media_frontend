@@ -16,6 +16,8 @@ pnpm-debug.log*
 supabase
 dump.sql
 web/e2e
+# supabase/tests を読み込むため、残すとビルド時の型チェックが失敗する
+web/external/repositories/**/*.test.ts
 web/test-results
 web/playwright-report
 mobile

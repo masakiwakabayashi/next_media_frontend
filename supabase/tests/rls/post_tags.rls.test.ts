@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { randomUUID } from 'node:crypto'
-import { adminClient, anonClient, createAuthedClient, TEST_USERS } from './helpers'
+import { adminClient, anonClient, createAuthedClient, TEST_USERS } from '../helpers'
 
 // supabase/migrations/003_add_rls_policies.sql の post_tags テーブルに対するポリシーを検証する
 // - select: 全認証ユーザーが閲覧可能（未ログインユーザーは閲覧不可）

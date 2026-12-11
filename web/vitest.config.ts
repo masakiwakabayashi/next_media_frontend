@@ -14,7 +14,8 @@ export default defineConfig({
   },
   test: {
     include: ['**/*.test.ts', '**/*.test.tsx'],
-    exclude: ['**/node_modules/**', '.next/**', 'e2e/**'],
+    // external/repositories のテストは DB に接続するため、ルートの vitest.config.ts（test:rls-and-repositories）で実行する
+    exclude: ['**/node_modules/**', '.next/**', 'e2e/**', 'external/repositories/**'],
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
   },

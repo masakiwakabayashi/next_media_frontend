@@ -44,7 +44,7 @@ export async function getCollection(
     .select(
       `
       position,
-      post:posts(
+      post:posts!inner(
         id,
         title,
         slug,
@@ -56,6 +56,8 @@ export async function getCollection(
     `
     )
     .eq('collection_id', collection.id)
+    // posts の RLS では管理者が下書きも読めるため、公開済みに絞る
+    .eq('post.status', 'published')
     .order('position', { ascending: true })
 
   if (postsError) {
