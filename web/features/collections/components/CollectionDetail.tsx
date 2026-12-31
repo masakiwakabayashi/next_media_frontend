@@ -3,15 +3,7 @@ import EyecatchImage from '@/components/EyecatchImage'
 import { getCollection } from '@/external/repositories/collectionRepository'
 import { notFound } from 'next/navigation'
 import CollectionAdminEditLink from './CollectionAdminEditLink'
-
-function formatDate(dateString: string): string {
-  const date = new Date(dateString)
-  return date.toLocaleDateString('ja-JP', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
+import { formatDate } from 'shared/utils/formatDate'
 
 export default async function CollectionDetail({ collectionSlug }: { collectionSlug: string }) {
   const { collection, posts } = await getCollection(collectionSlug)

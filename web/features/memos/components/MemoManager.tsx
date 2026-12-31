@@ -7,6 +7,7 @@ import { updateMemoAction } from '@/external/handler/memo/updateMemo'
 import { deleteMemoAction } from '@/external/handler/memo/deleteMemo'
 import { MEMO_BODY_MAX_LENGTH } from '@/external/schemas/memoSchema'
 import type { Memo } from '@/types/memo'
+import { formatDateTime } from 'shared/utils/formatDate'
 
 type Props = {
   initialMemos: Memo[]
@@ -232,14 +233,4 @@ export default function MemoManager({ initialMemos }: Props) {
       </div>
     </div>
   )
-}
-
-function formatDateTime(iso: string) {
-  return new Date(iso).toLocaleString('ja-JP', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
 }

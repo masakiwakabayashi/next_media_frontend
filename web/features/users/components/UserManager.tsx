@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { setUserBannedAction } from '@/external/handler/user/setUserBanned'
 import type { UserProfileWithAuthStatus as UserProfile } from '@/types/profile'
+import { formatDate } from 'shared/utils/formatDate'
 
 type Props = {
   initialUsers: UserProfile[]
@@ -194,12 +195,4 @@ function Avatar({ user }: { user: UserProfile }) {
       {initials}
     </div>
   )
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString('ja-JP', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  })
 }

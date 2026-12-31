@@ -1,16 +1,11 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Linking, Pressable, Text, TextInput, View } from 'react-native';
 import { supabase } from '@/external/supabase/client';
 
 const webUrl = process.env.EXPO_PUBLIC_WEB_URL;
+
+const inputClassName =
+  'rounded-lg border border-zinc-300 p-3 text-base text-zinc-900 dark:border-zinc-700 dark:text-zinc-100';
 
 export function LoginForm() {
   const [email, setEmail] = useState('');
@@ -28,12 +23,15 @@ export function LoginForm() {
     if (error) setError('メールアドレスまたはパスワードが正しくありません');
   }
 
+  const disabled = submitting || !email || !password;
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>ログイン</Text>
+    <View className="flex-1 justify-center gap-3 p-6">
+      <Text className="mb-3 text-2xl font-bold text-zinc-900 dark:text-zinc-100">ログイン</Text>
       <TextInput
-        style={styles.input}
+        className={inputClassName}
         placeholder="メールアドレス"
+        placeholderTextColor="#9ca3af"
         autoCapitalize="none"
         autoComplete="email"
         keyboardType="email-address"
@@ -42,8 +40,9 @@ export function LoginForm() {
         onChangeText={setEmail}
       />
       <TextInput
-        style={styles.input}
+        className={inputClassName}
         placeholder="パスワード"
+        placeholderTextColor="#9ca3af"
         autoCapitalize="none"
         autoComplete="current-password"
         secureTextEntry
@@ -52,30 +51,19 @@ export function LoginForm() {
         onChangeText={setPassword}
         onSubmitEditing={handleLogin}
       />
-      {error && <Text style={styles.error}>{error}</Text>}
+      {error && <Text className="text-red-600">{error}</Text>}
       <Pressable
-        style={[styles.button, (submitting || !email || !password) && styles.buttonDisabled]}
-        disabled={submitting || !email || !password}
+        className={`items-center rounded-lg bg-blue-500 p-3.5 ${disabled ? 'opacity-50' : ''}`}
+        disabled={disabled}
         onPress={handleLogin}
       >
-        {submitting ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>ログイン</Text>}
+        {submitting ? <ActivityIndicator color="#fff" /> : <Text className="text-base font-semibold text-white">ログイン</Text>}
       </Pressable>
       {webUrl && (
         <Pressable onPress={() => Linking.openURL(`${webUrl}/forgot-password`)}>
-          <Text style={styles.link}>パスワードを忘れた方</Text>
+          <Text className="mt-2 text-center text-blue-500">パスワードを忘れた方</Text>
         </Pressable>
       )}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 24, gap: 12 },
-  title: { fontSize: 24, fontWeight: '700', marginBottom: 12 },
-  input: { borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, fontSize: 16 },
-  error: { color: '#c00' },
-  button: { backgroundColor: '#208AEF', borderRadius: 8, padding: 14, alignItems: 'center' },
-  buttonDisabled: { opacity: 0.5 },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
-  link: { color: '#208AEF', textAlign: 'center', marginTop: 8 },
-});
