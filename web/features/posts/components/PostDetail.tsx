@@ -3,18 +3,10 @@ import Link from 'next/link'
 import EyecatchImage from '@/components/EyecatchImage'
 import AdminEditLink from './AdminEditLink'
 import { getPost } from '../../../external/repositories/postRepository.server'
+import { formatDate } from 'shared/utils/formatDate'
 
 type Props = {
   slug: string
-}
-
-function formatDate(dateString: string): string {
-  const date = new Date(dateString)
-  return date.toLocaleDateString('ja-JP', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
 }
 
 export default async function PostDetail({ slug }: Props) {

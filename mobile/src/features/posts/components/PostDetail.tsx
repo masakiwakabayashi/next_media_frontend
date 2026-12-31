@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router';
 import { ActivityIndicator, Linking, Pressable, ScrollView, Share, Text, View } from 'react-native';
+import { formatDate } from 'shared/utils/formatDate';
 import { Image } from '@/components/Image';
-import { formatDate } from '@/utils/formatDate';
 import { usePost } from '../hooks/usePost';
 
 const webUrl = process.env.EXPO_PUBLIC_WEB_URL;

@@ -1,8 +1,8 @@
 import { Link } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 import type { PostSummary } from 'shared/types/post';
+import { formatDate } from 'shared/utils/formatDate';
 import { Image } from '@/components/Image';
-import { formatDate } from '@/utils/formatDate';
 
 function truncate(content: string, maxLength = 100): string {
   return content.length <= maxLength ? content : `${content.slice(0, maxLength)}...`;

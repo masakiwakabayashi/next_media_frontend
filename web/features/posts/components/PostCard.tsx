@@ -1,15 +1,7 @@
 import Link from 'next/link'
 import EyecatchImage from '@/components/EyecatchImage'
 import type { PostSummary } from '@/types/post'
-
-function formatDate(dateString: string): string {
-  const date = new Date(dateString)
-  return date.toLocaleDateString('ja-JP', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
+import { formatDate } from 'shared/utils/formatDate'
 
 function truncateContent(content: string, maxLength: number = 100): string {
   if (content.length <= maxLength) return content
