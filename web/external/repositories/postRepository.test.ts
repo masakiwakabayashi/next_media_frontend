@@ -136,15 +136,16 @@ describe('updatePostTags', () => {
 })
 
 describe('uploadPostImage', () => {
-  it('拡張子を引き継いで posts/ 配下にアップロードする', async () => {
+  it('originals/posts/ に原本をアップロードし、変換後の posts/*.webp を返す', async () => {
     const file = new File(['repo-test'], 'photo.png', { type: 'image/png' })
 
     const { path, error } = await uploadPostImage(file)
-    if (path) uploadedPaths.push(path)
+    const originalPath = path?.replace(/^posts\/(.+)\.webp$/, 'originals/posts/$1.png')
+    if (originalPath) uploadedPaths.push(originalPath)
 
     expect(error).toBeNull()
-    expect(path).toMatch(/^posts\/[0-9a-f-]+\.png$/)
-    const { data } = await adminClient.storage.from('post-images').download(path!)
+    expect(path).toMatch(/^posts\/[0-9a-f-]+\.webp$/)
+    const { data } = await adminClient.storage.from('post-images').download(originalPath!)
     expect(await data?.text()).toBe('repo-test')
   })
 })

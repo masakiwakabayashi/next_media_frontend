@@ -145,7 +145,7 @@ describe('PostCreate', () => {
   })
 
   it('画像のアップロードに成功した場合はimage_pathを渡して記事を作成する', async () => {
-    vi.mocked(uploadPostImage).mockResolvedValue({ path: 'posts/photo.png', error: null })
+    vi.mocked(uploadPostImage).mockResolvedValue({ path: 'posts/photo.webp', error: null })
 
     render(<PostCreate categories={categories} authors={authors} tags={tags} />)
 
@@ -157,7 +157,7 @@ describe('PostCreate', () => {
     await waitFor(() => expect(createPostAction).toHaveBeenCalled())
 
     const [data] = vi.mocked(createPostAction).mock.calls[0]
-    expect((data as { image_path: string | null }).image_path).toBe('posts/photo.png')
+    expect((data as { image_path: string | null }).image_path).toBe('posts/photo.webp')
   })
 
   it('キャンセルボタンを押すと前のページに戻る', () => {
