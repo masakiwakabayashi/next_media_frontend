@@ -75,4 +75,39 @@ describe('post-images storage RLS', () => {
       expect(response.ok).toBe(true)
     })
   })
+
+  // 010_restrict_originals_select.sql: originals/ は GPS が残る原本のため管理者のみ閲覧できる
+  describe('originals/ の SELECT', () => {
+    const originalPath = `originals/rls-test/${randomUUID()}.png`
+
+    beforeAll(async () => {
+      const { error } = await adminClient.storage
+        .from(BUCKET)
+        .upload(originalPath, new Blob(['rls-original'], { type: 'image/png' }))
+
+      if (error) {
+        throw new Error(`originals のfixtureアップロードに失敗しました: ${error.message}`)
+      }
+    })
+
+    afterAll(async () => {
+      await adminClient.storage.from(BUCKET).remove([originalPath])
+    })
+
+    it('一般ユーザーは原本をダウンロードできない', async () => {
+      const client = await createAuthedClient(TEST_USERS.member)
+      const { data, error } = await client.storage.from(BUCKET).download(originalPath)
+
+      expect(error).not.toBeNull()
+      expect(data).toBeNull()
+    })
+
+    it('管理者は原本をダウンロードできる', async () => {
+      const client = await createAuthedClient(TEST_USERS.admin)
+      const { data, error } = await client.storage.from(BUCKET).download(originalPath)
+
+      expect(error).toBeNull()
+      expect(data).not.toBeNull()
+    })
+  })
 })

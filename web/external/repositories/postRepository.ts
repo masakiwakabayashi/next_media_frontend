@@ -41,17 +41,21 @@ export async function updatePostTags(postId: string, tagIds: string[]): Promise<
   return { error: null }
 }
 
+// 原本は originals/posts/ に保存する。Webhook で画像サービスが起動し、
+// 長辺1280pxの WebP を posts/<名前>.webp に作る（非同期なのでアップロード直後は無いことがある）。
+// 戻り値の path は記事の image_path に保存する値（変換後の WebP のキー）。
 export async function uploadPostImage(file: File): Promise<{ path: string | null; error: string | null }> {
   const extension = file.name.split('.').pop()
-  const path = `posts/${crypto.randomUUID()}${extension ? `.${extension}` : ''}`
+  const name = crypto.randomUUID()
+  const originalPath = `originals/posts/${name}${extension ? `.${extension}` : ''}`
 
-  const { error: uploadError } = await supabase.storage.from('post-images').upload(path, file)
+  const { error: uploadError } = await supabase.storage.from('post-images').upload(originalPath, file)
 
   if (uploadError) {
     return { path: null, error: uploadError.message }
   }
 
-  return { path, error: null }
+  return { path: `posts/${name}.webp`, error: null }
 }
 
 export async function createPost(

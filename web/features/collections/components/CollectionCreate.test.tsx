@@ -150,7 +150,7 @@ describe('CollectionCreate', () => {
   })
 
   it('画像を選択した場合はアップロードしたパスを送信する', async () => {
-    vi.mocked(uploadPostImage).mockResolvedValue({ path: 'posts/abc.png', error: null })
+    vi.mocked(uploadPostImage).mockResolvedValue({ path: 'posts/abc.webp', error: null })
     render(<CollectionCreate postOptions={postOptions} />)
 
     fillRequiredFields()
@@ -162,7 +162,7 @@ describe('CollectionCreate', () => {
 
     expect(uploadPostImage).toHaveBeenCalledWith(file)
     const [data] = vi.mocked(createCollectionAction).mock.calls[0]
-    expect((data as { image_path: string | null }).image_path).toBe('posts/abc.png')
+    expect((data as { image_path: string | null }).image_path).toBe('posts/abc.webp')
   })
 
   it('画像のアップロードに失敗した場合はエラーを表示し作成しない', async () => {
